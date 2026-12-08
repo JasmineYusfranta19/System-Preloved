@@ -47,12 +47,12 @@ class PaymentCallbackController extends Controller
                 if ($fraud == 'challenge') {
                     $payment->update(['status' => 'pending']);
                 } else {
-                    $payment->update(['status' => 'paid', 'payment_method' => $type]);
+                    $payment->update(['status' => 'paid', 'method' => $type]);
                     $order->update(['status' => 'processing']); // ubah status order
                 }
             }
         } elseif ($transaction == 'settlement') {
-            $payment->update(['status' => 'paid', 'payment_method' => $type]);
+            $payment->update(['status' => 'paid', 'method' => $type]);
             $order->update(['status' => 'processing']);
         } elseif ($transaction == 'pending') {
             $payment->update(['status' => 'pending']);

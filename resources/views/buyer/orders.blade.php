@@ -22,7 +22,7 @@
         <div class="card-body">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                 <div>
-                    <div style="font-weight:700;font-size:.9rem;color:var(--dark-blue)">{{ $order->order_number }}</div>
+                    <a href="{{ route('orders.show', $order) }}" class="text-decoration-none" style="font-weight:700;font-size:.9rem;color:var(--dark-blue)">{{ $order->order_number }}</a>
                     <div style="font-size:.75rem;color:#9ca3af">{{ $order->created_at->format('d M Y, H:i') }}</div>
                 </div>
                 <span class="badge bg-{{ $statusColors[$order->status]??'secondary' }} badge-status px-3 py-2">

@@ -44,7 +44,12 @@ class Order extends Model
 
     public function address()
     {
-        return $this->belongsTo(Address::class);
+        return $this->belongsTo(Address::class)->withTrashed();
+    }
+
+    public function shopShippings()
+    {
+        return $this->hasMany(OrderShopShipping::class);
     }
 
     public function items()

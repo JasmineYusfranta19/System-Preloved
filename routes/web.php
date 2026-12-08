@@ -14,6 +14,8 @@ use App\Http\Controllers\ShopController;
 use App\Http\Controllers\Buyer\CartController;
 use App\Http\Controllers\Buyer\CheckoutController;
 use App\Http\Controllers\Buyer\AddressController;
+use App\Http\Controllers\Buyer\ProfileController;
+use App\Http\Controllers\Buyer\ReviewController;
 use App\Http\Controllers\Buyer\WishlistController;
 use App\Http\Controllers\Seller\DashboardController as SellerDashboard;
 use App\Http\Controllers\Seller\ShopController as SellerShop;
@@ -85,8 +87,15 @@ Route::middleware(['auth', 'seller'])
         });
     });
 
-// ── Address Routes ────────────────────────────────────────────
+// ── Address & Account Routes ──────────────────────────────────
 Route::middleware('auth')->group(function () {
+    Route::get('/account/profile', [ProfileController::class, 'edit'])->name('buyer.profile.edit');
+    Route::put('/account/profile', [ProfileController::class, 'update'])->name('buyer.profile.update');
+    Route::get('/account/password', [ProfileController::class, 'editPassword'])->name('buyer.password.edit');
+    Route::put('/account/password', [ProfileController::class, 'updatePassword'])->name('buyer.password.update');
+
+    Route::get('/account/addresses', [AddressController::class, 'index'])->name('buyer.addresses.index');
+    Route::patch('/profile/address/{address}/default', [AddressController::class, 'setDefault'])->name('address.default');
     Route::post('/profile/address', [AddressController::class, 'store'])->name('address.store');
     Route::put('/profile/address/{address}', [AddressController::class, 'update'])->name('address.update');
     Route::post('/profile/address/{address}/delete', [AddressController::class, 'destroy'])->name('address.destroy');
@@ -109,10 +118,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])->name('orders.success');
 
     Route::get('/orders', [CheckoutController::class, 'orders'])->name('orders.index');
-    Route::post('/orders/{order}/confirm', function(\App\Models\Order $order) {
-        if ($order->buyer_id !== auth()->id()) abort(403);
-        $order->update(['status' => 'completed']);
-        if ($order->shipment) $order->shipment->update(['status' => 'delivered', 'delivered_at' => now()]);
-        return back()->with('success', 'Pesanan dikonfirmasi selesai!');
-    })->name('orders.confirm');
+    Route::get('/orders/{order}', [CheckoutController::class, 'show'])->name('orders.show');
+    Route::post('/orders/{order}/cancel', [CheckoutController::class, 'cancel'])->name('orders.cancel');
+    Route::post('/orders/{order}/confirm', [CheckoutController::class, 'confirm'])->name('orders.confirm');
+    Route::post('/order-items/{orderItem}/review', [ReviewController::class, 'store'])->name('reviews.store');
 });

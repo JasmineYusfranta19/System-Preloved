@@ -118,6 +118,10 @@
                         <span>Total</span>
                         <span>Rp {{ number_format($total, 0, ',', '.') }}</span>
                     </div>
+                    <div class="alert alert-light border mt-3 mb-0 small">
+                        <div class="fw-semibold mb-1"><i class="bi bi-shield-check text-success"></i> Metode Pembayaran (Midtrans)</div>
+                        <div class="text-muted">Tersedia Transfer Bank / Virtual Account, E-Wallet (GoPay/OVO/ShopeePay), dan QRIS.</div>
+                    </div>
                     <div class="mb-3 p-2 rounded-3" style="background:#f0f4ff;font-size:.8rem;color:#6b7280">
                         <i class="bi bi-info-circle me-1"></i>
                         Pembayaran diproses melalui Midtrans setelah konfirmasi pesanan.

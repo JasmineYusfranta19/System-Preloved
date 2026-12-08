@@ -9,6 +9,24 @@ use App\Models\Address;
 
 class AddressController extends Controller
 {
+    public function index()
+    {
+        $addresses = Auth::user()->addresses()->orderByDesc('is_default')->latest()->get();
+        return view('buyer.addresses', compact('addresses'));
+    }
+
+    public function setDefault(Address $address)
+    {
+        if ($address->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        Auth::user()->addresses()->update(['is_default' => false]);
+        $address->update(['is_default' => true]);
+
+        return back()->with('success', 'Alamat utama berhasil diperbarui.');
+    }
+
     public function store(Request $request)
     {
         $request->validate([

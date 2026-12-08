@@ -7,18 +7,37 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Cart;
 use App\Models\Product;
+use App\Services\ShippingService;
 
 class CartController extends Controller
 {
-    public function index()
+    public function index(ShippingService $shippingService)
     {
         $carts = Auth::user()->carts()
             ->with(['product.primaryImage', 'product.shop'])
             ->get();
 
-        $total = $carts->sum(fn($c) => $c->product->price * $c->quantity);
+        $defaultAddress = Auth::user()->defaultAddress ?? Auth::user()->addresses()->first();
 
-        return view('buyer.cart', compact('carts', 'total'));
+        $groupedCarts = $carts->groupBy(fn($c) => $c->product->shop_id)->map(function ($items) use ($shippingService, $defaultAddress) {
+            $shop = $items->first()->product->shop;
+            $shopSubtotal = $items->sum(fn($c) => $c->product->price * $c->quantity);
+            $shippingInfo = $shippingService->calculateForShop($shop, $defaultAddress);
+
+            return [
+                'shop' => $shop,
+                'items' => $items,
+                'subtotal' => $shopSubtotal,
+                'shipping_cost' => $shippingInfo['cost'],
+                'estimated_days' => $shippingInfo['label'],
+            ];
+        });
+
+        $subtotal = $groupedCarts->sum('subtotal');
+        $totalShipping = $defaultAddress ? $groupedCarts->sum('shipping_cost') : 0;
+        $total = $subtotal + $totalShipping;
+
+        return view('buyer.cart', compact('carts', 'groupedCarts', 'defaultAddress', 'subtotal', 'totalShipping', 'total'));
     }
 
     public function add(Request $request)

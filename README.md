@@ -8,13 +8,14 @@
 
 ### 1. Buyer (Pembeli)
 - Registrasi & Login (`/register`, `/login`)
+- Akun Saya & Ganti Password (`/account/profile`, `/account/password`)
+- Buku Alamat pengiriman dengan soft delete (`/account/addresses`)
 - Jelajah katalog produk dengan filter kategori, pencarian, dan halaman detail produk (`/products`, `/products/{slug}`)
 - Halaman toko penjual (`/shops/{slug}`)
 - Wishlist produk (`/wishlist`)
-- Keranjang belanja (`/cart`)
-- Checkout dengan manajemen alamat pengiriman (`/checkout`, `/profile/address`)
-- Pembayaran melalui Midtrans (`/checkout/payment/{order}`) & halaman sukses (`/checkout/success/{order}`)
-- Riwayat pesanan & konfirmasi penerimaan barang (`/orders`)
+- Keranjang belanja per toko dengan perhitungan ongkir & estimasi tiba (`/cart`)
+- Checkout dengan info metode pembayaran Midtrans (`/checkout`, `/checkout/payment/{order}`)
+- Riwayat pesanan, detail pesanan (timeline, resi, batalkan, konfirmasi diterima), & ulasan produk (`/orders`, `/orders/{order}`)
 
 ### 2. Seller (Penjual)
 - Pembuatan & pengelolaan profil toko (`/seller/shop/create`, `/seller/shop/edit`)

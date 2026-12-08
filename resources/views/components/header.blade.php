@@ -76,6 +76,18 @@
                                     </a>
                                     <hr class="border-gray-100">
                                 @endif
+                                @if(!auth()->user()->isAdmin())
+                                    <a href="{{ route('buyer.profile.edit') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors" role="menuitem">
+                                        <i class="bi bi-person text-gray-500 mr-2.5"></i> Akun Saya
+                                    </a>
+                                    <a href="{{ route('buyer.addresses.index') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors" role="menuitem">
+                                        <i class="bi bi-geo-alt text-gray-500 mr-2.5"></i> Alamat
+                                    </a>
+                                    <a href="{{ route('orders.index') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors" role="menuitem">
+                                        <i class="bi bi-bag-check text-gray-500 mr-2.5"></i> Pesanan Saya
+                                    </a>
+                                    <hr class="border-gray-100">
+                                @endif
                                 <form action="{{ route('logout') }}" method="POST" class="block w-full">
                                     @csrf
                                     <button type="submit" class="flex items-center w-full text-left px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors" role="menuitem">
