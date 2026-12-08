@@ -30,15 +30,8 @@
                         @error('description')<div class="invalid-feedback">{{ $message }}</div>@enderror
                     </div>
 
-                    <div class="row g-3 mb-3">
-                        <div class="col-6">
-                            <label class="form-label" style="font-weight:600;font-size:.88rem">Kota <span class="text-danger">*</span></label>
-                            <input type="text" name="city" value="{{ old('city') }}" class="form-control" placeholder="Jakarta Selatan" required>
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label" style="font-weight:600;font-size:.88rem">Provinsi <span class="text-danger">*</span></label>
-                            <input type="text" name="province" value="{{ old('province') }}" class="form-control" placeholder="DKI Jakarta" required>
-                        </div>
+                    <div class="mb-3">
+                        <x-region-select idPrefix="shop_create" />
                     </div>
 
                     <div class="row g-3 mb-4">

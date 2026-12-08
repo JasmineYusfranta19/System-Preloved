@@ -86,15 +86,8 @@
                     <label class="form-label small fw-semibold">Alamat Lengkap</label>
                     <textarea name="full_address" class="form-control" rows="2" required></textarea>
                 </div>
-                <div class="row g-2 mb-2">
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Kota</label>
-                        <input type="text" name="city" class="form-control" required>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label small fw-semibold">Provinsi</label>
-                        <input type="text" name="province" class="form-control" required>
-                    </div>
+                <div class="mb-2">
+                    <x-region-select idPrefix="addr_create" />
                 </div>
                 <div class="mb-2">
                     <label class="form-label small fw-semibold">Kode Pos</label>

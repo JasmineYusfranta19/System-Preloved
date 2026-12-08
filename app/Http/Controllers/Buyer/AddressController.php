@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Address;
+use App\Rules\ValidRegion;
 
 class AddressController extends Controller
 {
@@ -34,8 +35,8 @@ class AddressController extends Controller
             'recipient_name' => 'required|string|max:100',
             'phone'          => 'required|string|max:20',
             'full_address'   => 'required|string',
-            'city'           => 'required|string|max:100',
-            'province'       => 'required|string|max:100',
+            'city'           => ['required', 'string', 'max:100', new ValidRegion('city', $request->province)],
+            'province'       => ['required', 'string', 'max:100', new ValidRegion('province')],
             'postal_code'    => 'required|string|max:10',
         ]);
 
@@ -47,13 +48,15 @@ class AddressController extends Controller
         // Kalau belum ada alamat sama sekali, jadikan default otomatis
         $isDefault = $request->boolean('is_default') || Auth::user()->addresses()->count() === 0;
 
+        $region = ValidRegion::resolveOfficialRegion($request->province, $request->city);
+
         Auth::user()->addresses()->create([
             'label'          => $request->label,
             'recipient_name' => $request->recipient_name,
             'phone'          => $request->phone,
             'full_address'   => $request->full_address,
-            'city'           => $request->city,
-            'province'       => $request->province,
+            'city'           => $region['city'],
+            'province'       => $region['province'],
             'postal_code'    => $request->postal_code,
             'is_default'     => $isDefault,
         ]);
@@ -71,8 +74,8 @@ class AddressController extends Controller
             'recipient_name' => 'required|string|max:100',
             'phone'          => 'required|string|max:20',
             'full_address'   => 'required|string',
-            'city'           => 'required|string|max:100',
-            'province'       => 'required|string|max:100',
+            'city'           => ['required', 'string', 'max:100', new ValidRegion('city', $request->province)],
+            'province'       => ['required', 'string', 'max:100', new ValidRegion('province')],
             'postal_code'    => 'required|string|max:10',
         ]);
 
@@ -80,13 +83,15 @@ class AddressController extends Controller
             Auth::user()->addresses()->update(['is_default' => false]);
         }
 
+        $region = ValidRegion::resolveOfficialRegion($request->province, $request->city);
+
         $address->update([
             'label'          => $request->label,
             'recipient_name' => $request->recipient_name,
             'phone'          => $request->phone,
             'full_address'   => $request->full_address,
-            'city'           => $request->city,
-            'province'       => $request->province,
+            'city'           => $region['city'],
+            'province'       => $region['province'],
             'postal_code'    => $request->postal_code,
             'is_default'     => $request->boolean('is_default'),
         ]);

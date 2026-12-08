@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Rules\ValidRegion;
 
 class ShopController extends Controller
 {
@@ -23,19 +24,21 @@ class ShopController extends Controller
         $request->validate([
             'name'        => 'required|string|max:255|unique:shops,name',
             'description' => 'required|string|max:1000',
-            'city'        => 'required|string|max:100',
-            'province'    => 'required|string|max:100',
+            'city'        => ['required', 'string', 'max:100', new ValidRegion('city', $request->province)],
+            'province'    => ['required', 'string', 'max:100', new ValidRegion('province')],
             'logo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'banner'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
+
+        $region = ValidRegion::resolveOfficialRegion($request->province, $request->city);
 
         $data = [
             'user_id'     => Auth::id(),
             'name'        => $request->name,
             'slug'        => Str::slug($request->name),
             'description' => $request->description,
-            'city'        => $request->city,
-            'province'    => $request->province,
+            'city'        => $region['city'],
+            'province'    => $region['province'],
             'status'      => 'active',
         ];
 
@@ -65,18 +68,20 @@ class ShopController extends Controller
         $request->validate([
             'name'        => 'required|string|max:255|unique:shops,name,' . $shop->id,
             'description' => 'required|string|max:1000',
-            'city'        => 'required|string|max:100',
-            'province'    => 'required|string|max:100',
+            'city'        => ['required', 'string', 'max:100', new ValidRegion('city', $request->province)],
+            'province'    => ['required', 'string', 'max:100', new ValidRegion('province')],
             'logo'        => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'banner'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
         ]);
+
+        $region = ValidRegion::resolveOfficialRegion($request->province, $request->city);
 
         $data = [
             'name'        => $request->name,
             'slug'        => Str::slug($request->name),
             'description' => $request->description,
-            'city'        => $request->city,
-            'province'    => $request->province,
+            'city'        => $region['city'],
+            'province'    => $region['province'],
         ];
 
         if ($request->hasFile('logo')) {

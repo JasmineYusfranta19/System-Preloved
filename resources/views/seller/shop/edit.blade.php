@@ -21,15 +21,8 @@
                         <textarea name="description" rows="3" class="form-control">{{ old('description', $shop->description) }}</textarea>
                     </div>
 
-                    <div class="row g-3 mb-3">
-                        <div class="col-6">
-                            <label class="form-label" style="font-weight:600;font-size:.88rem">Kota</label>
-                            <input type="text" name="city" value="{{ old('city', $shop->city) }}" class="form-control">
-                        </div>
-                        <div class="col-6">
-                            <label class="form-label" style="font-weight:600;font-size:.88rem">Provinsi</label>
-                            <input type="text" name="province" value="{{ old('province', $shop->province) }}" class="form-control">
-                        </div>
+                    <div class="mb-3">
+                        <x-region-select :province="$shop->province" :city="$shop->city" idPrefix="shop_edit" />
                     </div>
 
                     <div class="row g-3 mb-4">
