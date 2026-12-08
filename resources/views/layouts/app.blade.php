@@ -222,10 +222,7 @@
             </div>
             <div class="col-md-4">
                 <h6>Tentang</h6>
-                <a href="#">Cara Kerja</a>
-                <a href="#">Syarat & Ketentuan</a>
-                <a href="#">Kebijakan Privasi</a>
-                <a href="#">Hubungi Kami</a>
+                <a href="{{ url('/#how-it-works') }}">Cara Kerja</a>
             </div>
         </div>
         <div class="footer-bottom text-center">

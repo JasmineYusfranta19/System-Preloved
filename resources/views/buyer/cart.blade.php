@@ -8,7 +8,11 @@
     @if($carts->isEmpty())
     <div class="text-center py-5">
         <div class="d-flex justify-content-center mb-3">
-            <img src="{{ asset('images/empty_cart_mascot.png') }}" class="img-fluid animate-float" style="max-height: 180px; filter: drop-shadow(0 4px 10px rgba(112,2,15,.15));" alt="Empty Cart Mascot">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 110px; height: 110px; background: rgba(112,2,15,.08); color: #70020f;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
+                </svg>
+            </div>
         </div>
         <h6 class="mt-3" style="color:var(--dark-blue); font-weight:700">Keranjang kamu kosong</h6>
         <p class="text-muted" style="font-size:.88rem">Yuk mulai belanja produk preloved pilihan!</p>

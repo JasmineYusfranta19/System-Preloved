@@ -17,8 +17,10 @@ use App\Http\Controllers\Seller\OrderController as SellerOrder;
 use App\Http\Controllers\PaymentCallbackController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/test', [TesterController::class, 'index']);
-Route::get('/send-email', [TesterController::class, 'send']);
+Route::middleware(['auth', 'admin'])->group(function () {
+    Route::get('/test', [TesterController::class, 'index']);
+    Route::get('/send-email', [TesterController::class, 'send']);
+});
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/shops/{slug}', [ShopController::class, 'show'])->name('shops.show');
@@ -33,6 +35,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/login', [AuthController::class, 'login']);
     });
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout'); // admin.logout
+    Route::get('/dashboard', fn() => view('admin.dashboard'))->middleware(['auth', 'admin'])->name('dashboard');
 });
 
 // ── Buyer Auth Routes ─────────────────────────────────────────
@@ -50,15 +53,18 @@ Route::middleware(['auth', 'seller'])
     ->prefix('seller')
     ->name('seller.')
     ->group(function () {
-        Route::get('/dashboard', [SellerDashboard::class, 'index'])->name('dashboard');
         Route::get('/shop/create', [SellerShop::class, 'create'])->name('shop.create');
         Route::post('/shop', [SellerShop::class, 'store'])->name('shop.store');
-        Route::get('/shop/edit', [SellerShop::class, 'edit'])->name('shop.edit');
-        Route::put('/shop', [SellerShop::class, 'update'])->name('shop.update');
-        Route::resource('products', SellerProduct::class);
-        Route::get('/orders', [SellerOrder::class, 'index'])->name('orders.index');
-        Route::get('/orders/{order}', [SellerOrder::class, 'show'])->name('orders.show');
-        Route::post('/orders/{order}/ship', [SellerOrder::class, 'ship'])->name('orders.ship');
+
+        Route::middleware('seller.has_shop')->group(function () {
+            Route::get('/dashboard', [SellerDashboard::class, 'index'])->name('dashboard');
+            Route::get('/shop/edit', [SellerShop::class, 'edit'])->name('shop.edit');
+            Route::put('/shop', [SellerShop::class, 'update'])->name('shop.update');
+            Route::resource('products', SellerProduct::class);
+            Route::get('/orders', [SellerOrder::class, 'index'])->name('orders.index');
+            Route::get('/orders/{order}', [SellerOrder::class, 'show'])->name('orders.show');
+            Route::post('/orders/{order}/ship', [SellerOrder::class, 'ship'])->name('orders.ship');
+        });
     });
 
 // ── Address Routes ────────────────────────────────────────────

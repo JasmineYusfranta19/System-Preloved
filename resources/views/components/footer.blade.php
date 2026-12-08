@@ -15,17 +15,17 @@
                 <p class="text-xs text-white/60 leading-relaxed max-w-sm font-medium">
                     Platform e-commerce fashion preloved terpercaya di Indonesia. Kami mempertemukan para pecinta sustainable fashion untuk berbagi gaya hidup hemat, stylish, dan ramah lingkungan.
                 </p>
-                <!-- Newsletter Signup -->
+                <!-- Newsletter Signup (Coming Soon) -->
                 <div class="space-y-2 pt-2">
                     <span class="block text-xs font-bold text-white uppercase tracking-wider">Newsletter</span>
-                    <form action="#" method="POST" class="flex max-w-sm gap-2">
-                        <input type="email" placeholder="Alamat email Anda..." 
-                               class="bg-white/10 text-white placeholder-white/40 text-xs rounded-xl px-4 py-2.5 w-full border border-white/10 focus:outline-none focus:bg-white focus:text-gray-800 focus:placeholder-gray-400 focus:border-white transition-all duration-300">
-                        <button type="submit" 
-                                class="bg-accent hover:bg-accent/80 active:scale-95 text-white font-bold text-xs rounded-xl px-4 py-2.5 transition-all whitespace-nowrap">
+                    <div class="flex max-w-sm gap-2 opacity-60">
+                        <input type="email" placeholder="Segera hadir..." disabled
+                               class="bg-white/10 text-white placeholder-white/40 text-xs rounded-xl px-4 py-2.5 w-full border border-white/10 cursor-not-allowed">
+                        <button type="button" disabled
+                                class="bg-accent text-white font-bold text-xs rounded-xl px-4 py-2.5 whitespace-nowrap cursor-not-allowed">
                             Gabung
                         </button>
-                    </form>
+                    </div>
                 </div>
             </div>
 

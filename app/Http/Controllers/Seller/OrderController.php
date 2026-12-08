@@ -50,6 +50,11 @@ class OrderController extends Controller
 
     public function ship(Request $request, Order $order)
     {
+        $shop = Auth::user()->shop;
+        if (!$shop || !$order->items()->where('shop_id', $shop->id)->exists()) {
+            abort(403);
+        }
+
         $request->validate([
             'courier'         => 'required|string|max:50',
             'service'         => 'nullable|string|max:50',
