@@ -91,7 +91,7 @@
 
                 <div class="d-flex justify-content-between mb-2" style="font-size:.88rem">
                     <span class="text-muted">Subtotal ({{ $carts->count() }} produk)</span>
-                    <span>Rp {{ number_format($total, 0, ',', '.') }}</span>
+                    <span>Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
                 </div>
                 <div class="d-flex justify-content-between mb-2" style="font-size:.88rem">
                     <span class="text-muted">Ongkos Kirim</span>
@@ -100,7 +100,7 @@
                 <hr>
                 <div class="d-flex justify-content-between fw-700 mb-4" style="font-size:1rem;color:var(--dark-blue)">
                     <span>Total</span>
-                    <span>Rp {{ number_format($total + 15000, 0, ',', '.') }}</span>
+                    <span>Rp {{ number_format($total, 0, ',', '.') }}</span>
                 </div>
 
                 <a href="{{ url('/checkout') }}" class="btn btn-main w-100 py-2">

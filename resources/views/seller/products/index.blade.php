@@ -1,4 +1,4 @@
-@extends('layouts.seller')
+@extends('layouts.panel')
 @section('title', 'Produk Saya')
 @section('page-title', '📦 Produk Saya')
 
@@ -102,7 +102,7 @@
                                     <i class="bi bi-pencil"></i>
                                 </a>
                                 <form action="{{ route('seller.products.destroy', $product) }}" method="POST"
-                                    onsubmit="return confirm('Hapus produk ini?')">
+                                    onsubmit="event.preventDefault(); openDeleteModal(this);">
                                     @csrf @method('DELETE')
                                     <button class="btn btn-sm" style="background:#fff1f2;color:#ef4444;font-size:.78rem">
                                         <i class="bi bi-trash"></i>
@@ -123,3 +123,31 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<div class="modal fade" id="deleteProductModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Konfirmasi Hapus</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">Apakah Anda yakin ingin menghapus produk ini?</div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Hapus</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+let formToDelete = null;
+function openDeleteModal(form) {
+    formToDelete = form;
+    new bootstrap.Modal(document.getElementById('deleteProductModal')).show();
+}
+document.getElementById('confirmDeleteBtn')?.addEventListener('click', function () {
+    if (formToDelete) formToDelete.submit();
+});
+</script>
+@endpush

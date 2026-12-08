@@ -1,4 +1,4 @@
-@extends('layouts.seller')
+@extends('layouts.panel')
 @section('title', 'Buat Toko')
 @section('page-title', '🏪 Buat Toko')
 

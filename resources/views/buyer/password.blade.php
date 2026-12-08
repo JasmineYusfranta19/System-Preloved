@@ -1,6 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 
 @section('title', 'Ganti Password — Preloved.id')
+@section('page_title', 'Ganti Password')
 
 @section('content')
 <div class="container py-5">
@@ -22,19 +23,19 @@
                         @method('PUT')
 
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Password Lama</label>
+                            <label class="form-label fw-semibold">Password Lama <span class="text-danger">*</span></label>
                             <input type="password" name="current_password" class="form-control @error('current_password') is-invalid @enderror" required>
                             @error('current_password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-semibold">Password Baru (Min. 8 karakter)</label>
+                            <label class="form-label fw-semibold">Password Baru (Min. 8 karakter) <span class="text-danger">*</span></label>
                             <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
                             @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-4">
-                            <label class="form-label fw-semibold">Konfirmasi Password Baru</label>
+                            <label class="form-label fw-semibold">Konfirmasi Password Baru <span class="text-danger">*</span></label>
                             <input type="password" name="password_confirmation" class="form-control" required>
                         </div>
 

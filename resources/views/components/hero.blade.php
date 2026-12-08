@@ -31,10 +31,12 @@
                         <span>Mulai Belanja</span>
                         <i class="bi bi-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
                     </a>
+                    @guest
                     <a href="{{ route('register') }}" 
                        class="inline-flex items-center justify-center border-2 border-primary text-primary hover:bg-primary/5 hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 rounded-2xl px-8 py-4 font-bold text-base">
                         Daftar Di Sini!
                     </a>
+                    @endguest
                 </div>
                 
                 <!-- Trust Stats Brief -->

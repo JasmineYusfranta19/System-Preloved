@@ -15,7 +15,9 @@ class CartController extends Controller
     {
         $carts = Auth::user()->carts()
             ->with(['product.primaryImage', 'product.shop'])
-            ->get();
+            ->get()
+            ->filter(fn($c) => $c->product && $c->product->status === 'active')
+            ->values();
 
         $defaultAddress = Auth::user()->defaultAddress ?? Auth::user()->addresses()->first();
 

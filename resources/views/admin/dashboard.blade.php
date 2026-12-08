@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.panel')
 
 @section('title', 'Dashboard')
 @section('page_title', 'Dashboard Admin')
@@ -46,7 +46,7 @@
         </div>
     </div>
     <div class="col-md-4 col-lg-2">
-        <div class="card border-0 shadow-sm h-100 bg-success text-white">
+        <div class="card border-0 shadow-sm h-100 text-white" style="background: linear-gradient(135deg, #8C2438, #B8324A);">
             <div class="card-body">
                 <div class="small opacity-75">Total Omzet</div>
                 <div class="fs-5 fw-bold">Rp {{ number_format($stats['total_revenue'], 0, ',', '.') }}</div>
@@ -60,7 +60,14 @@
         <div class="card border-0 shadow-sm h-100">
             <div class="card-header bg-white fw-bold">Penjualan 30 Hari Terakhir</div>
             <div class="card-body">
-                <canvas id="salesChart" height="110"></canvas>
+                @if(array_sum($chartData) > 0)
+                    <canvas id="salesChart" height="110"></canvas>
+                @else
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-bar-chart fs-1 d-block mb-2 opacity-50"></i>
+                        <div class="small">Belum ada data penjualan dalam 30 hari terakhir.</div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>
@@ -71,8 +78,8 @@
                 <ul class="list-group list-group-flush">
                     @foreach(['pending', 'paid', 'processing', 'shipped', 'delivered', 'completed', 'cancelled', 'refunded'] as $status)
                         <li class="list-group-item d-flex justify-content-between align-items-center px-0">
-                            <span class="text-capitalize">{{ $status }}</span>
-                            <span class="badge bg-secondary rounded-pill">{{ $ordersByStatus[$status] ?? 0 }}</span>
+                            <span>{{ \App\Models\Order::statusLabel($status) }}</span>
+                            <span class="badge {{ \App\Models\Order::statusBadgeClass($status) }} rounded-pill">{{ (int) ($ordersByStatus[$status] ?? 0) }}</span>
                         </li>
                     @endforeach
                 </ul>
@@ -104,7 +111,7 @@
                                 <td><a href="{{ route('admin.orders.show', $order) }}">{{ $order->order_number }}</a></td>
                                 <td>{{ $order->buyer->name ?? '-' }}</td>
                                 <td>Rp {{ number_format($order->total, 0, ',', '.') }}</td>
-                                <td><span class="badge bg-info text-dark text-uppercase">{{ $order->status }}</span></td>
+                                <td><span class="badge {{ \App\Models\Order::statusBadgeClass($order->status) }}">{{ \App\Models\Order::statusLabel($order->status) }}</span></td>
                             </tr>
                         @empty
                             <tr><td colspan="4" class="text-center text-muted py-3">Belum ada order.</td></tr>
@@ -175,7 +182,7 @@
             options: {
                 responsive: true,
                 plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true } }
+                scales: { y: { beginAtZero: true, ticks: { precision: 0, stepSize: 1 } } }
             }
         });
     }

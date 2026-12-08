@@ -18,7 +18,7 @@
             <div class="absolute left-0 top-0 bottom-0 w-8 bg-gradient-to-r from-white to-transparent pointer-events-none z-10"></div>
             <div class="absolute right-0 top-0 bottom-0 w-8 bg-gradient-to-l from-white to-transparent pointer-events-none z-10"></div>
             
-            <div class="flex gap-3 overflow-x-auto no-scrollbar py-3 px-4 -mx-4">
+            <div class="flex flex-wrap gap-3 py-3 px-1">
                 <!-- "Semua" Chip -->
                 <a href="{{ url('/products') }}" 
                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-bold tracking-wide border transition-all duration-200 whitespace-nowrap

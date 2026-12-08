@@ -1,6 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.panel')
 
 @section('title', 'Detail Pesanan #' . $order->order_number)
+@section('page_title', 'Detail Pesanan #' . $order->order_number)
 
 @section('content')
 <div class="container py-5">

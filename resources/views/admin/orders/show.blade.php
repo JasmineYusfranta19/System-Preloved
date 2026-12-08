@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.panel')
 
 @section('title', 'Detail Order')
 @section('page_title', 'Detail Order: ' . $order->order_number)

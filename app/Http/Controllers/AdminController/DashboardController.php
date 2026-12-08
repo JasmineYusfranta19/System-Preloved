@@ -26,7 +26,8 @@ class DashboardController extends Controller
 
         $ordersByStatus = Order::select('status', DB::raw('COUNT(*) as total'))
             ->groupBy('status')
-            ->pluck('total', 'status');
+            ->pluck('total', 'status')
+            ->map(fn($v) => (int) $v);
 
         $sales30Days = Order::whereIn('status', $paidStatuses)
             ->where('created_at', '>=', now()->subDays(29)->startOfDay())

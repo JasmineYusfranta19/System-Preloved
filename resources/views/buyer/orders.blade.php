@@ -1,4 +1,7 @@
-@extends('layouts.app')
+@extends('layouts.panel')
+
+@section('title', 'Pesanan Saya — Preloved.id')
+@section('page_title', 'Pesanan Saya')
 @section('title', 'Pesanan Saya')
 
 @section('content')

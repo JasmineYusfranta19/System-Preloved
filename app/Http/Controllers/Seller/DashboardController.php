@@ -27,7 +27,7 @@ class DashboardController extends Controller
                                     ->whereHas('order', fn($q) => $q->where('status', 'paid'))
                                     ->distinct('order_id')->count('order_id'),
             'total_revenue'   => OrderItem::where('shop_id', $shop->id)
-                                    ->whereHas('order', fn($q) => $q->where('status', 'completed'))
+                                    ->whereHas('order', fn($q) => $q->whereIn('status', ['paid', 'processing', 'shipped', 'delivered', 'completed']))
                                     ->sum('subtotal'),
             'total_reviews'   => $shop->products()->withCount('reviews')
                                     ->get()->sum('reviews_count'),
@@ -41,6 +41,7 @@ class DashboardController extends Controller
 
         $topProducts = $shop->products()
             ->withCount('orderItems')
+            ->having('order_items_count', '>', 0)
             ->orderByDesc('order_items_count')
             ->take(5)
             ->get();

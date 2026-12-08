@@ -24,7 +24,9 @@ class CheckoutController extends Controller
     {
         $carts = Auth::user()->carts()
             ->with(['product.primaryImage', 'product.shop'])
-            ->get();
+            ->get()
+            ->filter(fn($c) => $c->product && $c->product->status === 'active')
+            ->values();
 
         if ($carts->isEmpty()) {
             return redirect()->route('cart.index')
@@ -70,7 +72,11 @@ class CheckoutController extends Controller
             ->where('user_id', Auth::id())
             ->firstOrFail();
 
-        $carts = Auth::user()->carts()->with('product.shop')->get();
+        $carts = Auth::user()->carts()
+            ->with('product.shop')
+            ->get()
+            ->filter(fn($c) => $c->product && $c->product->status === 'active')
+            ->values();
 
         if ($carts->isEmpty()) {
             return redirect()->route('cart.index')->with('error', 'Keranjang kosong.');

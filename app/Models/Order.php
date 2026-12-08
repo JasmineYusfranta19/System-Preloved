@@ -77,4 +77,31 @@ class Order extends Model
     {
         return 'Rp ' . number_format($this->total, 0, ',', '.');
     }
+
+    public static function statusLabel(string $status): string
+    {
+        return match ($status) {
+            'pending'    => 'Menunggu Bayar',
+            'paid'       => 'Dibayar',
+            'processing' => 'Diproses',
+            'shipped'    => 'Dikirim',
+            'delivered'  => 'Diterima',
+            'completed'  => 'Selesai',
+            'cancelled'  => 'Dibatalkan',
+            'refunded'   => 'Dikembalikan',
+            default      => ucfirst($status),
+        };
+    }
+
+    public static function statusBadgeClass(string $status): string
+    {
+        return match ($status) {
+            'pending'               => 'bg-warning text-dark',
+            'paid', 'processing'    => 'bg-info text-dark',
+            'shipped', 'delivered'  => 'bg-primary text-white',
+            'completed'             => 'bg-success text-white',
+            'cancelled', 'refunded' => 'bg-danger text-white',
+            default                 => 'bg-secondary text-white',
+        };
+    }
 }

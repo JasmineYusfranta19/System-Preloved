@@ -21,7 +21,11 @@ class OrderController extends Controller
                 'payment',
                 'shipment',
             ])
-            ->when($request->status, fn($q) => $q->where('status', $request->status))
+            ->when(
+                $request->filled('status'),
+                fn($q) => $q->where('status', $request->status),
+                fn($q) => $q->whereIn('status', ['paid', 'processing', 'shipped', 'delivered', 'completed'])
+            )
             ->latest()
             ->paginate(10)
             ->withQueryString();

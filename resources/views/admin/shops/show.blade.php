@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.panel')
 
 @section('title', 'Detail Toko')
 @section('page_title', 'Detail Toko: ' . $shop->name)

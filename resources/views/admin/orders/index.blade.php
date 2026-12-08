@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.panel')
 
 @section('title', 'Daftar Order')
 @section('page_title', 'Daftar Order')
