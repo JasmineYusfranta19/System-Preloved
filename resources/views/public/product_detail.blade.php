@@ -1,3 +1,4 @@
+-- Active: 1753246718960@@127.0.0.1@3306@tembokratapan
 @extends('layouts.app')
 @section('title', $product->name)
 
