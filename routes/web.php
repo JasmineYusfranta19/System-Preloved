@@ -2,6 +2,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController\TesterController;
 use App\Http\Controllers\AdminController\AuthController;
+use App\Http\Controllers\AdminController\DashboardController as AdminDashboard;
+use App\Http\Controllers\AdminController\ShopController as AdminShop;
+use App\Http\Controllers\AdminController\UserController as AdminUser;
+use App\Http\Controllers\AdminController\ProductController as AdminProduct;
+use App\Http\Controllers\AdminController\OrderController as AdminOrder;
 use App\Http\Controllers\Buyer\AuthController as BuyerAuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductController;
@@ -29,13 +34,26 @@ Route::get('/shops/{slug}', [ShopController::class, 'show'])->name('shops.show')
 Route::post('/midtrans/callback', [PaymentCallbackController::class, 'callback'])->name('midtrans.callback');
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
-        Route::get('/register', [AuthController::class, 'showRegister'])->name('register'); // admin.register
-        Route::post('/register', [AuthController::class, 'register']);
         Route::get('/login', [AuthController::class, 'showLogin'])->name('login');           // admin.login
         Route::post('/login', [AuthController::class, 'login']);
     });
     Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout'); // admin.logout
-    Route::get('/dashboard', fn() => view('admin.dashboard'))->middleware(['auth', 'admin'])->name('dashboard');
+
+    Route::middleware(['auth', 'admin'])->group(function () {
+        Route::get('/dashboard', [AdminDashboard::class, 'index'])->name('dashboard');
+        Route::get('/shops', [AdminShop::class, 'index'])->name('shops.index');
+        Route::get('/shops/{shop}', [AdminShop::class, 'show'])->name('shops.show');
+        Route::patch('/shops/{shop}/toggle-status', [AdminShop::class, 'toggleStatus'])->name('shops.toggle-status');
+
+        Route::get('/users', [AdminUser::class, 'index'])->name('users.index');
+        Route::patch('/users/{user}/toggle-active', [AdminUser::class, 'toggleActive'])->name('users.toggle-active');
+
+        Route::get('/products', [AdminProduct::class, 'index'])->name('products.index');
+        Route::patch('/products/{product}/toggle-status', [AdminProduct::class, 'toggleStatus'])->name('products.toggle-status');
+
+        Route::get('/orders', [AdminOrder::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}', [AdminOrder::class, 'show'])->name('orders.show');
+    });
 });
 
 // ── Buyer Auth Routes ─────────────────────────────────────────

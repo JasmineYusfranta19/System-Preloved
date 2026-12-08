@@ -14,6 +14,7 @@ class HomeController extends Controller
     {
         $categories     = Category::whereNull('parent_id')->get();
         $latestProducts = Product::where('status', 'active')
+            ->whereHas('shop', fn($q) => $q->where('status', 'active'))
             ->with(['primaryImage', 'shop'])
             ->latest()->take(8)->get();
 

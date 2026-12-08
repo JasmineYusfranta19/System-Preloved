@@ -32,24 +32,26 @@
             <!-- Action Section (Right) -->
             <div class="flex items-center gap-3">
                 @auth
-                    <!-- Wishlist -->
-                    <a href="{{ route('wishlist.index') }}" 
-                       class="text-white/90 hover:text-accent hover:bg-white/10 transition-all duration-200 p-2.5 rounded-xl flex items-center justify-center relative"
-                       title="Wishlist Saya">
-                        <i class="bi bi-heart text-xl"></i>
-                    </a>
+                    @if(!auth()->user()->isAdmin())
+                        <!-- Wishlist -->
+                        <a href="{{ route('wishlist.index') }}" 
+                           class="text-white/90 hover:text-accent hover:bg-white/10 transition-all duration-200 p-2.5 rounded-xl flex items-center justify-center relative"
+                           title="Wishlist Saya">
+                            <i class="bi bi-heart text-xl"></i>
+                        </a>
 
-                    <!-- Cart -->
-                    <a href="{{ url('/cart') }}" 
-                       class="text-white/90 hover:text-accent hover:bg-white/10 transition-all duration-200 p-2.5 rounded-xl flex items-center justify-center relative"
-                       title="Keranjang Belanja">
-                        <i class="bi bi-bag text-xl"></i>
-                        @if(auth()->user()->carts()->count() > 0)
-                            <span class="absolute top-1.5 right-1.5 bg-accent text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center animate-pulse">
-                                {{ auth()->user()->carts()->count() }}
-                            </span>
-                        @endif
-                    </a>
+                        <!-- Cart -->
+                        <a href="{{ url('/cart') }}" 
+                           class="text-white/90 hover:text-accent hover:bg-white/10 transition-all duration-200 p-2.5 rounded-xl flex items-center justify-center relative"
+                           title="Keranjang Belanja">
+                            <i class="bi bi-bag text-xl"></i>
+                            @if(auth()->user()->carts()->count() > 0)
+                                <span class="absolute top-1.5 right-1.5 bg-accent text-white text-[9px] font-bold rounded-full w-4 h-4 flex items-center justify-center animate-pulse">
+                                    {{ auth()->user()->carts()->count() }}
+                                </span>
+                            @endif
+                        </a>
+                    @endif
 
                     <!-- User Dropdown Menu -->
                     <div class="relative inline-block text-left" id="user-menu-wrapper">
@@ -62,6 +64,12 @@
                         <!-- Dropdown panel -->
                         <div id="user-dropdown-menu" class="hidden absolute right-0 mt-2 w-48 rounded-xl shadow-lg bg-white ring-1 ring-black ring-opacity-5 focus:outline-none overflow-hidden transition-all duration-200 transform scale-95 opacity-0 origin-top-right">
                             <div class="py-1" role="menu">
+                                @if(auth()->user()->isAdmin())
+                                    <a href="{{ route('admin.dashboard') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors" role="menuitem">
+                                        <i class="bi bi-shield-lock text-gray-500 mr-2.5"></i> Dashboard Admin
+                                    </a>
+                                    <hr class="border-gray-100">
+                                @endif
                                 @if(auth()->user()->isSeller())
                                     <a href="{{ route('seller.dashboard') }}" class="flex items-center px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-100 transition-colors" role="menuitem">
                                         <i class="bi bi-speedometer2 text-gray-500 mr-2.5"></i> Dashboard Seller

@@ -13,6 +13,7 @@ class ProductController extends Controller
         $categories = Category::whereNull('parent_id')->with('children')->get();
 
         $products = Product::where('status', 'active')
+            ->whereHas('shop', fn($q) => $q->where('status', 'active'))
             ->with(['primaryImage', 'shop', 'category'])
             
             // FIX 1: Menggunakan filled() dan membungkus orWhere agar tidak merusak filter lain

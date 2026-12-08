@@ -126,6 +126,7 @@
                                id="email"
                                name="email" 
                                value="{{ old('email') }}"
+                               autocomplete="off"
                                placeholder="email@kamu.com"
                                required
                                class="w-full pl-11 pr-4 py-3.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 focus:bg-white transition-all duration-200 placeholder-gray-400 @error('email') border-red-300 bg-red-50 @enderror">
@@ -144,6 +145,7 @@
                         <input type="password" 
                                id="password"
                                name="password"
+                               autocomplete="new-password"
                                placeholder="Masukkan password"
                                required
                                class="w-full pl-11 pr-12 py-3.5 text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 focus:bg-white transition-all duration-200 placeholder-gray-400">

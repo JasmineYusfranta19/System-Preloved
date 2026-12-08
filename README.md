@@ -23,8 +23,12 @@
 - Manajemen pesanan masuk & input nomor resi pengiriman (`/seller/orders`, `/seller/orders/{order}/ship`)
 
 ### 3. Admin
-- Autentikasi admin (`/admin/login`, `/admin/register`)
-- Dashboard admin (`/admin/dashboard`)
+- Autentikasi admin (`/admin/login`, akun dibuat via `php artisan db:seed --class=AdminSeeder` dengan `ADMIN_EMAIL` & `ADMIN_PASSWORD` di `.env`)
+- Dashboard admin: statistik buyer/seller/toko/produk/order, omzet, grafik penjualan 30 hari (`/admin/dashboard`)
+- Manajemen toko: daftar, detail omzet, aktifkan/nonaktifkan toko (`/admin/shops`)
+- Manajemen user: daftar, filter role, blokir/aktifkan akun (`/admin/users`)
+- Manajemen produk: daftar seluruh produk, turunkan/aktifkan produk (`/admin/products`)
+- Monitoring order: daftar & detail seluruh order (`/admin/orders`)
 
 ---
 

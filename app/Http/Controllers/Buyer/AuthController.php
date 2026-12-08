@@ -56,10 +56,20 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
+            if (!Auth::user()->is_active) {
+                Auth::logout();
+                return back()->withErrors([
+                    'email' => 'Akun Anda telah diblokir oleh admin.',
+                ]);
+            }
+
             $request->session()->regenerate();
 
             // Redirect berdasarkan role setelah login
             $role = Auth::user()->role;
+            if ($role === 'admin') {
+                return redirect()->intended(route('admin.dashboard'));
+            }
             if ($role === 'seller') {
                 return redirect()->intended(route('seller.dashboard'));
             }

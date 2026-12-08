@@ -154,7 +154,7 @@
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                             <i class="bi bi-envelope text-gray-400 text-xs"></i>
                         </div>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}" placeholder="email@kamu.com" required
+                        <input type="email" id="email" name="email" value="{{ old('email') }}" autocomplete="off" placeholder="email@kamu.com" required
                                class="w-full pl-9 pr-3.5 py-2 text-xs text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 focus:bg-white transition-all placeholder-gray-400 @error('email') border-red-300 @enderror">
                     </div>
                 </div>
@@ -175,12 +175,12 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div class="space-y-1">
                         <label for="password" class="block text-[10px] font-bold text-gray-700 uppercase tracking-wider">Password</label>
-                        <input type="password" id="password" name="password" placeholder="Min. 8 karakter" required
+                        <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Min. 8 karakter" required
                                class="w-full px-3.5 py-2 text-xs text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 focus:bg-white transition-all placeholder-gray-400">
                     </div>
                     <div class="space-y-1">
                         <label for="password_confirmation" class="block text-[10px] font-bold text-gray-700 uppercase tracking-wider">Konfirmasi</label>
-                        <input type="password" id="password_confirmation" name="password_confirmation" placeholder="Ulangi password" required
+                        <input type="password" id="password_confirmation" name="password_confirmation" autocomplete="new-password" placeholder="Ulangi password" required
                                class="w-full px-3.5 py-2 text-xs text-gray-800 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/15 focus:bg-white transition-all placeholder-gray-400">
                     </div>
                 </div>
