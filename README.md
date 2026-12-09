@@ -103,9 +103,7 @@ ADMIN_PASSWORD="password"
 | :--- | :--- | :--- | :--- |
 | **Admin** | Admin Preloved | `admin@preloved.com` | `password` |
 | **Seller** | Siti Thrifter | `siti@preloved.com` | `password` |
-| **Seller** | Budi Vintage | `budi@preloved.com` | `password` |
 | **Buyer** | Ani Pembeli | `ani@preloved.com` | `password` |
-| **Buyer** | Doni Shopper | `doni@preloved.com` | `password` |
 
 *(Jika menggunakan `AdminSeeder` terpisah: `php artisan db:seed --class=AdminSeeder` akan memakai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` dari `.env`.)*
 
