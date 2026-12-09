@@ -92,7 +92,7 @@ MIDTRANS_IS_PRODUCTION=false
 
 ADMIN_NAME="Admin Preloved"
 ADMIN_EMAIL=admin@preloved.id
-ADMIN_PASSWORD="password123"
+ADMIN_PASSWORD="password"
 ```
 
 ---
@@ -139,7 +139,7 @@ ADMIN_PASSWORD="password123"
 
 ## Screenshot
 
-![Halaman Utama](docs/screenshots/home.png)
-![Katalog Produk](docs/screenshots/products.png)
-![Dashboard Seller](docs/screenshots/seller-dashboard.png)
+![Halaman Utama](docs/screenshots/home.jpg)
+![Katalog Produk](docs/screenshots/products.jpg)
+![Halaman Toko](docs/screenshots/shop.jpg)
 ![Dashboard Admin](docs/screenshots/admin-dashboard.png)
